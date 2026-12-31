@@ -20,9 +20,14 @@ The original bundled classifier pickle (`models/cough_classifier`) was produced 
 
 # Installation
 
-Install the package (and its dependencies) into a virtual environment with pip or uv. An editable install (`-e`) is recommended so the bundled models in `models/` resolve correctly:
+Install the package (and its dependencies) into a virtual environment with pip or uv. An editable install (`-e`) is recommended so the bundled models in `models/` resolve correctly.
+
+`coughkit` needs the sibling package [audiokit](https://github.com/bagustris/audiokit), which is not on PyPI. Install it first:
 
 ```
+git clone https://github.com/bagustris/audiokit.git ../audiokit
+pip install -e ../audiokit
+
 # Inference-only (minimal dependencies):
 pip install -e .
 # or
@@ -81,6 +86,8 @@ Persistent defaults can be stored in a TOML config file so you do not have to re
 ```bash
 # Create the default config at ~/.config/coughkit/config.toml
 coughkit config init
+
+# (an existing file is kept; delete it first to get a new template)
 
 # Or create a project-local override (takes precedence over the global one)
 coughkit config init --path ./coughkit.toml
@@ -160,7 +167,7 @@ At the Embedded Systems Laboratory (ESL) at EPFL, we have developed the COUGHVID
 The COUGHVID dataset can be downloaded from the following Zenodo link: https://doi.org/10.5281/zenodo.4048311
 
 ## Notebooks
-The `coughvid_classification_example.ipynb` notebook illustrates the usage of the cough classifier model for removing unwanted recordings from a cough database.
+The `cough_classification_example.ipynb` notebook illustrates the usage of the cough classifier model for removing unwanted recordings from a cough database.
 
 The `segmentation_and_SNR_example.ipynb` notebook is an example of how to use the automatic cough segmentation and SNR estimation algorithm.
 
