@@ -29,7 +29,7 @@ def simple_segment(audio_input,threshold):
     end = []
     for value in rms_norm:
         if value > threshold:
-            time_cut.append(times[index-3])
+            time_cut.append(times[max(index-3, 0)])
             try:
                 if rms_norm[index+1] < threshold:
                     time_cut.append(times[index+3])
