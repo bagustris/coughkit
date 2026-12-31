@@ -3,6 +3,7 @@
 """Coughkit command-line interface."""
 
 import argparse
+import sys
 
 from coughkit.cli import count as count_cli
 from coughkit.cli import detect as detect_cli
@@ -37,7 +38,10 @@ def _run_count(args):
 
 def _run_config(args):
     if args.config_cmd == 'init':
-        dest = init_config(args.path)
+        try:
+            dest = init_config(args.path)
+        except FileExistsError as exc:
+            sys.exit(f"Config file already exists, not changed: {exc.filename}")
         print(f"Config template written to: {dest}")
     elif args.config_cmd == 'show':
         p = find_config_path()

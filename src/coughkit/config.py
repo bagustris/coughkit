@@ -89,9 +89,11 @@ def apply_config(args, section, cfg=None):
 def init_config(path=None):
     """Write the template config to *path* (default: ``~/.config/coughkit/config.toml``).
 
-    Returns the path written to.
+    Returns the path written to. Raises FileExistsError instead of replacing a
+    file, which may hold the user's settings.
     """
     dest = Path(path) if path else _DEFAULT_PATH
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(TEMPLATE)
+    with dest.open("x", encoding="utf-8") as f:
+        f.write(TEMPLATE)
     return dest

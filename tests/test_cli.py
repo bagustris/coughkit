@@ -107,3 +107,14 @@ def test_count_subcommand_dispatches_to_existing_cli(monkeypatch):
         "threshold": 0.25,
         "verbose": True,
     }
+
+
+def test_config_init_keeps_an_existing_file(tmp_path, capsys):
+    path = tmp_path / "coughkit.toml"
+    main_cli.main(["config", "init", "--path", str(path)])
+    assert "[count]" in path.read_text()
+
+    path.write_text("[count]\nthreshold = 0.7\n")
+    with pytest.raises(SystemExit, match="already exists"):
+        main_cli.main(["config", "init", "--path", str(path)])
+    assert path.read_text() == "[count]\nthreshold = 0.7\n"
